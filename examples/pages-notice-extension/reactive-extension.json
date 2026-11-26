@@ -1,0 +1,11 @@
+﻿{
+    "type":  "reactive-extension",
+    "manifestVersion":  1,
+    "entry":  "entry.json",
+    "id":  "studio-notice",
+    "name":  "Studio Notice",
+    "description":  "Shows a reminder above the discovered pages.",
+    "version":  "0.1.0",
+    "author":  "Reactive contributors",
+    "license":  "Apache-2.0"
+}

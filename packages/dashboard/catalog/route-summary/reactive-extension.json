@@ -1,0 +1,12 @@
+﻿{
+    "type":  "reactive-extension",
+    "manifestVersion":  1,
+    "entry":  "entry.mjs",
+    "hooks": ["pages.filter"],
+    "id":  "route-summary",
+    "name":  "Route Summary",
+    "description":  "Counts discovered routes and adds search and route-type filters to Pages.",
+    "version":  "0.3.0",
+    "author":  "Reactive contributors",
+    "license":  "Apache-2.0"
+}

@@ -36,7 +36,7 @@ npm run dev -- --project "/path/to/your/project"
 
 Under **Extensions**, install **Route Summary**, then activate it. Return to **Pages** to see the summary. Deactivate the extension to remove the summary while keeping it installed. An inactive extension can be activated again or uninstalled. Uninstall keeps the extension files available for reinstall. Select **Delete** afterward to remove the listing and delete the stored files when no other project uses or retains them. Activation state is kept per project in the Reactive workspace under `.reactive/dashboard`.
 
-The dashboard is a local prototype bound to loopback. It discovers pages in read-only mode, installs the bundled extension from its local catalog, and has no production sign-in. The integrated launcher reserves the /reactive URL namespace. For discovery only, or if the host already uses that namespace, run `npm run dashboard -- --project "/path/to/your/project"` and open http://127.0.0.1:3100. Run one dashboard process per workspace.
+The dashboard is a local prototype bound to loopback. It discovers pages in read-only mode, installs extensions from ZIP files or the bundled catalog, and has no production sign-in. The integrated launcher reserves the /reactive URL namespace. For discovery only, or if the host already uses that namespace, run `npm run dashboard -- --project "/path/to/your/project"` and open http://127.0.0.1:3100. Run one dashboard process per workspace.
 
 If the default port is denied or already in use, Reactive selects a free local port and prints the app and dashboard URLs. To request a particular port, use `npm run dev -- --port 3001`.
 
@@ -48,7 +48,7 @@ Under Extensions, select a ZIP up to 50 MB and click **Install extension**. The 
 powershell.exe -NoProfile -Command "Compress-Archive -Path 'examples/pages-notice-extension/*' -DestinationPath 'studio-notice.zip' -Force"
 ```
 
-Activate Studio Notice, then open Pages to see its contribution. Deactivate it before uninstalling. After uninstalling, choose **Install** to reuse the stored package or **Delete** to remove it. You can also place a valid extension folder under `extensions/`, up to three directory levels deep, and Reactive will list it automatically.
+Activate Studio Notice, then open Pages to see its contribution. Deactivate it before uninstalling. After uninstalling, choose **Install** to reuse the stored package or **Delete** to remove it. You can upload the ZIP again after deletion if the package folder was removed. You can also place a valid extension folder under `extensions/`, up to three directory levels deep, and Reactive will list it automatically.
 
 Declarative entries support `pages-notice`. Executable entries can contribute a Pages panel or own the Pages filter. Panels render independently and the filter has one active owner per project. Duplicate IDs are blocked. Remote registry installation remains future work.
 

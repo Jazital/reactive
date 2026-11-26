@@ -1,5 +1,6 @@
 ﻿# Reactive architecture proposal
 
+This document describes the target architecture. The README and handoff track the current local implementation and verification.
 ## Host integration
 
 Keep the host app's router, entry points, identity, data, and rendering conventions under its control. A small adapter resolves content only for opted-in routes, screens, or named slots. Existing routes take precedence. A registration collision is an actionable error. Public reads can use a last-known-good release or a host-provided fallback when Reactive is unavailable.
@@ -31,7 +32,7 @@ Install code through the maintainer's build and deploy workflow. Activate regist
 ## Failure recovery
 
 - Load enabled renderers at their extension point. Guard module loading and isolate render failures per block with predictable fallbacks. Handle action and service failures at their own boundaries. React render boundaries cover a limited set of failures. [React error boundaries](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary)
-- Keep a core-only dashboard and a host-controlled recovery setting that starts without loading extension entry points. If a extension prevents a build or startup, recover through safe startup where available or redeploy the last known-good build. Include a mobile recovery path that can disable behavior in a shipped build once the client receives the activation state. A compiled native dependency is removed in a future build.
+- Keep a core-only dashboard and a host-controlled recovery setting that starts without loading extension entry points. If an extension prevents a build or startup, recover through safe startup where available or redeploy the last known-good build. Include a mobile recovery path that can disable behavior in a shipped build once the client receives the activation state. A compiled native dependency is removed in a future build.
 - Disable new contributions, block new extension work, and unregister its routes and hooks as supported. Preserve extension settings and references. Show affected content and dependent extensions before normal deactivation. Emergency deactivation can also disable dependents. Offline clients may retain cached activation until reconnecting, so document cache and fallback behavior per adapter.
 - Keep upgrade migrations versioned and transactional where possible. Separate deactivation from data deletion. Use backups or explicit restore procedures for irreversible migrations. Activation rollback cannot reverse external side effects already performed by a extension.
 

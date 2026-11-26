@@ -61,7 +61,7 @@ The npm workspace includes a framework-independent core and a Next.js App Router
 
 Run `npm ci`, `npm test`, and `npm run build` from the root. Local examples and environment settings are in the README.
 
-The next milestone is a draft and publish flow for one page. Define the storage contract, then implement PostgreSQL persistence and wire preview and published reads to the Next.js adapter. The dashboard, production authentication, extension lifecycle, and native adapter remain future milestones.
+The next milestone is a draft and publish flow for one page. Define the storage contract, then implement PostgreSQL persistence and wire preview and published reads to the Next.js adapter. Production authentication and the native adapter remain future milestones. The local dashboard and extension lifecycle are implemented.
 
 Verification passed for the core tests and the production build. Local HTTP smoke checks passed with Reactive disabled, with a registered block enabled, and with an unknown block. Each scenario returned the expected announcement or fallback and preserved host navigation, the About route, and both states of the fixture Account gate.
 
@@ -69,13 +69,13 @@ Verification passed for the core tests and the production build. Local HTTP smok
 
 Nelson requires existing projects to adopt Reactive without edits to their application source. Each extension must have individual activate and deactivate controls. Reactive should discover existing pages, list them in the dashboard, and let editors manage supported sections, content, and assets. See the [product acceptance criteria](product.md#existing-app-setup-page-editing-and-extensions) and [zero source edit design](architecture.md#zero-source-edit-integration).
 
-The current demo still uses a manual slot. Revise the next implementation milestone to deliver a read-only Next.js route inventory in Pages, then validate one zero-source-edit content integration before promising broader editing support. Continue with draft, preview, publish, asset management, and per-extension activation as the next dashboard capabilities.
+The host demo still uses a manual slot. The dashboard inventories pages without source edits. The next milestone is to validate one editable content integration without source edits, then add draft, preview, publish, and asset management.
 
 ## Local dashboard and extension lifecycle
 
 Implemented a separate Node dashboard at `http://127.0.0.1:3100` with `npm run dashboard`. Pass `--project` after npm's argument separator to scan an external Next.js App Router project without changing its source. Discovery supports standard page extensions, root or src app directories, route groups, and dynamic patterns. It skips private folders, parallel slots, and intercepted branches for this inventory. Pages are read-only.
 
-Route Summary is the first bundled dashboard extension. Its install, activate, and deactivate transitions persist in the local workspace per project. Its contribution is visible only while active. The dashboard has loopback and request-origin protections and is intended for one local operator. Production identity, fetching and installing external packages, permission and dependency management, and changes to host rendering are future work.
+Route Summary is the first bundled dashboard extension. Its installation and activation state persists in the local workspace per project. Its contribution is visible only while active. The dashboard has loopback and request-origin protections and is intended for one local operator. Production identity, remote registry installation, broader permission and dependency management, and changes to host rendering are future work.
 
 Verified with three core and discovery tests and local HTTP checks covering install, activation, restart persistence, deactivation, rejection of cross-origin mutation, and unchanged host source. Next, prove an editable content integration without source edits and implement draft, preview, and publish. Extend installation to vetted external packages through the host's build and deploy workflow once the extension contract is ready.
 
@@ -85,11 +85,11 @@ Nelson requested one launch for the host and dashboard. The root dev and start s
 
 The launcher binds its shared port before preparing Next.js. If the default port is denied or occupied, it binds to an OS-assigned loopback port and reports both URLs. Explicit port requests fail with a startup message if unavailable.
 
-The bundled extension lifecycle also supports uninstall. Deactivate the extension first, then uninstall it to remove its project registration. It remains available in the catalog and reinstalls inactive.
+Deactivate an extension before uninstalling it. It reinstalls inactive.
 
 After changes that require a restart, restart the running Reactive app and verify it is serving the updated version.
 
-Extensions now uses compact rows and smaller controls. The local project installer reads a declarative manifest, copies regular project files into Reactive's extensions directory, and installs inactive. Activation is per host project. The bundled extension uses the same storage and legacy installations are migrated on startup. The last uninstall removes the managed copy. See the README for the importable Studio Notice example.
+Extensions now uses compact rows and smaller controls. The local project installer reads a declarative manifest, copies regular project files into Reactive's extensions directory, and installs inactive. Activation is per host project. The bundled extension uses the same storage and legacy installations are migrated on startup. The installed package survives uninstall and can be deleted separately. See the README for the importable Studio Notice example.
 
 ZIP upload replaces local folder path entry. The dashboard discovers valid manifests one to three levels below extensions, blocks duplicate IDs, and prevents multiple active providers of the Route Summary contribution. Notices render independently as escaped text. Future executable extensions will need a separate isolation design and declared exclusive capabilities before activation.
 
@@ -99,4 +99,4 @@ Route Summary 0.2.0 adds route and source search plus static/dynamic type filter
 
 Route Summary 0.3.0 runs its own JavaScript entry inside its installed extension folder. Core registers scoped hooks, validates the dashboard output and falls back when the worker fails. The Pages filter hook remains exclusive. Executable entries require trust in the package source. PostgreSQL resource tracking and uninstall data cleanup are specified in the architecture and remain to be implemented with the datastore.
 
-Uninstall now retains the extension package and offers Install or Delete. Delete removes the project listing and deletes the package folder when no other project has an installation or retained copy. The builtin source stays in the repository and a project-level dismissal keeps its card hidden after deletion.
+Uninstall now retains the extension package and offers Install or Delete. Delete removes the project listing and deletes the package folder when no other project has an installation or retained copy. Bundled source remains in the repository. A project-level dismissal hides the deleted card. Reinstalling from a valid ZIP clears that dismissal, and uploads are still rejected when the extension ID is already present on disk.
